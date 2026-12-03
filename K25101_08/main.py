@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -82,14 +83,57 @@ def uranai():
     return render_template('uranai_form.html')
 
 
-# 5. 占いデータ送信先と占い結果表示画面（仮実装）
+# 5. 占いデータ送信先と占い結果表示画面
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday_str = request.form.get("birthday", "").strip()
+
+    # 入力不備のチェック（名前未入力、または生年月日未入力）
+    if not name or not birthday_str:
+        return render_template(
+            'uranai_play.html',
+            rank=1,
+            message="入力不備で占えませんでした",
+            is_error=True
+        )
+
+    # 生年月日を日付に変換できるか検証
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+        birth_int = int(birth_date.strftime("%Y%m%d"))
+    except ValueError:
+        return render_template(
+            'uranai_play.html',
+            rank=1,
+            message="入力不備で占えませんでした",
+            is_error=True
+        )
+
+    # 現在日付を yyyyMMdd 形式で数値化
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+
+    # 計算式による占い結果の算出
+    results_table = [5, 1, 3, 2, 4]
+    diff = abs(today_int - birth_int)
+    index = (diff * len(name)) % 5
+    uranai_rank = results_table[index]
+
+    messages = {
+        5: "最高の一日になります！何事もうまくいくでしょう。",
+        4: "良いことがありそうです。積極的に行動しましょう。",
+        3: "平穏な一日です。いつも通りのペースを大切に。",
+        2: "少し注意が必要な日です。忘れ物に気をつけましょう。",
+        1: "今日は無理をせず、ゆっくり休むのが吉です。"
+    }
+
     return render_template(
         'uranai_play.html',
-        rank=3,
-        message="占いロジック実装前です",
-        is_error=True
+        rank=uranai_rank,
+        message=messages[uranai_rank],
+        name=name,
+        birthday=birthday_str,
+        is_error=False
     )
 
 
