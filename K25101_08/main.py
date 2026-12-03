@@ -26,7 +26,6 @@ def janken_play():
     hand = request.form.get("hand", None)
     is_settai = bool(request.form.get("is_settai"))
 
-    # 接待モードONのときは未選択でもグーにし、CPUは必ず負ける手を出す
     if is_settai:
         if hand is None:
             hand = "rock"
@@ -43,7 +42,6 @@ def janken_play():
 
     is_win = False
 
-    # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
     else:
@@ -75,6 +73,23 @@ def janken_play():
         hand=hand,
         cpu=cpu,
         is_win=is_win
+    )
+
+
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いデータ送信先と占い結果表示画面（仮実装）
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    return render_template(
+        'uranai_play.html',
+        rank=3,
+        message="占いロジック実装前です",
+        is_error=True
     )
 
 
