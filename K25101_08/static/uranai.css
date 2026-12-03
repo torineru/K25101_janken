@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
+    color: #333;
+    padding: 1rem;
+}
+
+.uranai-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    padding-bottom: 2rem;
+}
+
+.card-header {
+    background: #1f1147;
+    color: #ffffff;
+    text-align: center;
+    padding: 1.8rem 1.5rem;
+}
+
+.card-header h1 {
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #d1c4e9;
+    margin-top: 0.5rem;
+}
+
+.uranai-form {
+    padding: 2rem 2rem 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #2b1055;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 2px solid #dcd6f7;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #7597de;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: #6a11cb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.result-section {
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+}
+
+.user-info {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 1.2rem;
+}
+
+.rank-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #f3e5f5;
+    border: 4px solid #7e57c2;
+    margin-bottom: 1.5rem;
+    color: #4527a0;
+}
+
+.rank-badge.rank-5 {
+    background: #fff8e1;
+    border-color: #ffb300;
+    color: #ff6f00;
+}
+
+.rank-badge.rank-4 {
+    background: #e8f5e9;
+    border-color: #43a047;
+    color: #2e7d32;
+}
+
+.rank-badge.rank-1 {
+    background: #eceff1;
+    border-color: #78909c;
+    color: #455a64;
+}
+
+.rank-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.rank-number {
+    font-size: 2.8rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.rank-max {
+    font-size: 0.85rem;
+}
+
+.result-message {
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1.6;
+    color: #222;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.result-message.error-text {
+    color: #d32f2f;
+    background: #ffebee;
+}
+
+.action-buttons {
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2b1055;
+    background: #ede7f6;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #d1c4e9;
+}
+
+.nav-links, .link-top {
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.nav-links a, .link-top {
+    color: #5e35b1;
+    text-decoration: none;
+}
+
+.nav-links a:hover, .link-top:hover {
+    text-decoration: underline;
+}
